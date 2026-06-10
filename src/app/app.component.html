@@ -1,0 +1,42 @@
+<div class="app-wrapper">
+  <header class="app-header">
+    <div>
+      <h1>Task Manager</h1>
+      <p>Fluxo completo de criação, edição, filtros e remoção de tarefas.</p>
+    </div>
+  </header>
+
+  <div class="filters">
+    <select [(ngModel)]="filterStatus" (change)="onFilterChange()">
+      <option value="">Todos os status</option>
+      <option value="TODO">A fazer</option>
+      <option value="IN_PROGRESS">Em andamento</option>
+      <option value="DONE">Concluída</option>
+    </select>
+    <select [(ngModel)]="filterPriority" (change)="onFilterChange()">
+      <option value="">Todas as prioridades</option>
+      <option value="LOW">Baixa</option>
+      <option value="MEDIUM">Média</option>
+      <option value="HIGH">Alta</option>
+    </select>
+  </div>
+
+  <p class="message" *ngIf="message" [class.error]="isError">{{ message }}</p>
+
+  <main class="app-main">
+    <aside>
+      <app-task-form
+        [taskToEdit]="taskToEdit"
+        (formSubmit)="onFormSubmit($event)"
+        (formCancel)="onFormCancel()">
+      </app-task-form>
+    </aside>
+    <section>
+      <app-task-list
+        [tasks]="tasks"
+        (editTask)="onEditTask($event)"
+        (deleteTask)="onDeleteTask($event)">
+      </app-task-list>
+    </section>
+  </main>
+</div>

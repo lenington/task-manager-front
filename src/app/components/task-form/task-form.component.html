@@ -1,0 +1,51 @@
+<section class="form-section">
+  <h2>{{ isEditing ? 'Editar Tarefa' : 'Nova Tarefa' }}</h2>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+    <div class="field">
+      <label for="title">Título</label>
+      <input id="title" type="text" formControlName="title" placeholder="Ex.: Analisar logs do incidente" />
+      <span class="error" *ngIf="titleInvalid">
+        <ng-container *ngIf="form.get('title')?.errors?.['required']">Título é obrigatório</ng-container>
+        <ng-container *ngIf="form.get('title')?.errors?.['maxlength']">Máximo 100 caracteres</ng-container>
+      </span>
+    </div>
+
+    <div class="field">
+      <label for="description">Descrição</label>
+      <textarea id="description" formControlName="description" rows="4"
+        placeholder="Contexto, hipótese ou próximo passo"></textarea>
+      <span class="counter">{{ descriptionLength }}/500</span>
+      <span class="error" *ngIf="form.get('description')?.invalid && form.get('description')?.touched">
+        Máximo 500 caracteres
+      </span>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="status">Status</label>
+        <select id="status" formControlName="status">
+          <option value="TODO">A fazer</option>
+          <option value="IN_PROGRESS">Em andamento</option>
+          <option value="DONE">Concluída</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="priority">Prioridade</label>
+        <select id="priority" formControlName="priority">
+          <option value="LOW">Baixa</option>
+          <option value="MEDIUM">Média</option>
+          <option value="HIGH">Alta</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="primary">{{ isEditing ? 'Atualizar' : 'Salvar' }}</button>
+      <button type="button" class="secondary" (click)="onCancel()">Cancelar</button>
+    </div>
+
+  </form>
+</section>

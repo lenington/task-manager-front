@@ -1,0 +1,30 @@
+<section class="task-list-section">
+  <div class="list-header">
+    <h2>Tarefas</h2>
+    <div class="counters">
+      <span class="counter-badge">{{ totalCount }} tarefas</span>
+      <span class="counter-badge done">{{ doneCount }} concluídas</span>
+    </div>
+  </div>
+
+  <p class="empty-message" *ngIf="tasks.length === 0">Nenhuma tarefa encontrada.</p>
+
+  <article class="task-card" *ngFor="let task of tasks">
+    <header>
+      <h3>{{ task.title }}</h3>
+    </header>
+    <p>{{ task.description || 'Sem descrição' }}</p>
+    <div class="badges">
+      <span class="badge" [ngClass]="task.status.toLowerCase()">
+        {{ labels[task.status] }}
+      </span>
+      <span class="badge" [ngClass]="task.priority.toLowerCase()">
+        {{ labels[task.priority] }}
+      </span>
+    </div>
+    <div class="task-actions">
+      <button class="secondary" (click)="onEdit(task)">Editar</button>
+      <button class="danger" (click)="onDelete(task)">Remover</button>
+    </div>
+  </article>
+</section>

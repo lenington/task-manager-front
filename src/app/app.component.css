@@ -1,0 +1,63 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { 
+    font-family: 'Segoe UI', sans-serif; 
+    background: #f9fafb; 
+    color: #111827; 
+}
+
+.app-wrapper { 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    padding: 24px 16px; 
+}
+
+.app-header { 
+    margin-bottom: 24px; 
+}
+.app-header h1 { 
+    font-size: 1.5rem; 
+    font-weight: 700; 
+}
+.app-header p { 
+    color: #6b7280; 
+    font-size: 0.9rem; 
+    margin-top: 4px; 
+}
+
+.filters { 
+    display: flex; 
+    gap: 12px; 
+    margin-bottom: 20px; 
+}
+.filters select { 
+    padding: 8px 12px; 
+    border: 1px solid #d1d5db; 
+    border-radius: 6px; 
+    font-size: 0.9rem; 
+    background: #fff; 
+    cursor: pointer; 
+}
+
+.message { 
+    padding: 10px 16px; 
+    border-radius: 6px; 
+    margin-bottom: 16px; 
+    font-size: 0.9rem; 
+    background: #f0fdf4; 
+    color: #065f46; 
+}
+
+.message.error { 
+    background: #fee2e2; 
+    color: #991b1b; 
+}
+
+.app-main { 
+    display: grid; 
+    grid-template-columns: 340px 1fr;
+    gap: 24px; align-items: start; 
+}
+
+@media (max-width: 768px) {
+  .app-main { grid-template-columns: 1fr; }
+}
