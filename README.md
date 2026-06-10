@@ -1,27 +1,103 @@
-# TaskManagerFront
+# Task Manager — Frontend
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.6.
+Interface web desenvolvida em **Angular 17** para o gerenciamento de tarefas, consumindo a API REST do backend Spring Boot.
 
-## Development server
+---
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Tecnologias
 
-## Code scaffolding
+- Angular 17 (Standalone Components)
+- TypeScript
+- Reactive Forms
+- HttpClient
+- CSS puro (responsivo)
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+---
 
-## Build
+## Pré-requisitos
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+- Node.js >= 18
+- Angular CLI 17: `npm install -g @angular/cli@17`
 
-## Running unit tests
+---
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Instalação
 
-## Running end-to-end tests
+```bash
+# Acesse a pasta do frontend
+cd task-manager/task-manager-front
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+# Instale as dependências
+npm install
+```
 
-## Further help
+---
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+## Executando o projeto
+
+> ⚠️ O backend deve estar rodando em `http://localhost:8081` antes de iniciar o frontend.
+
+```bash
+ng build
+
+ng serve
+```
+
+Acesse: [http://localhost:4200](http://localhost:4200)
+
+O proxy está configurado em `proxy.conf.json` para redirecionar `/api/*` ao backend, evitando problemas de CORS em desenvolvimento.
+
+---
+
+## Funcionalidades
+
+- ✅ Listar tarefas com filtro por **status** e **prioridade**
+- ✅ Criar nova tarefa com validação de campos
+- ✅ Editar tarefa existente
+- ✅ Remover tarefa com confirmação
+- ✅ Feedback visual de sucesso e erro
+- ✅ Contador de tarefas totais e concluídas
+- ✅ Layout responsivo (mobile e desktop)
+
+---
+
+## Estrutura do projeto
+
+```
+src/app/
+├── models/
+│   └── task.model.ts          # Interfaces e tipos (Task, TaskStatus, TaskPriority)
+├── services/
+│   └── task.service.ts        # Serviço HTTP para consumo da API
+├── components/
+│   ├── task-form/             # Formulário de criação e edição
+│   └── task-list/             # Listagem de tarefas com ações
+├── app.component.ts           # Componente raiz
+└── app.config.ts              # Configuração do HttpClient
+```
+
+---
+
+## Proxy de desenvolvimento
+
+O arquivo `proxy.conf.json` redireciona as chamadas `/api/*` para o backend:
+
+```json
+{
+  "/api": {
+    "target": "http://localhost:8081",
+    "secure": false,
+    "changeOrigin": true
+  }
+}
+```
+
+---
+
+## Build para produção
+
+```bash
+ng build --configuration production
+```
+
+Os artefatos gerados estarão em `dist/task-manager-front/`.
