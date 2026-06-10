@@ -101,3 +101,7 @@ ng build --configuration production
 ```
 
 Os artefatos gerados estarão em `dist/task-manager-front/`.
+
+## Para o Backend API
+
+Consulte o repositório [task-manager](https://github.com/lenington/task-manager)
